@@ -1,0 +1,57 @@
+/* File: assets/css/style.css, sedikit penyesuaian di atas Bootstrap 5 */
+
+/* Font Inter (lokal), cadangan font sistem Bootstrap */
+body {
+    font-family: "Inter", var(--bs-font-sans-serif);
+}
+
+/* Judul kolom tabel: kecil, kapital, redup */
+.table thead th {
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--bs-secondary-color);
+}
+
+/* Angka sejajar */
+.angka {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Kolom pencarian tidak melebar penuh di layar besar */
+.cari {
+    max-width: 280px;
+}
+
+/* Tab: teks netral, garis bawah warna utama untuk tab aktif */
+.nav-underline .nav-link {
+    color: var(--bs-secondary-color);
+}
+
+.nav-underline .nav-link.active {
+    color: var(--bs-body-color);
+    border-bottom-color: var(--bs-primary);
+}
+
+/* Di HP: tombol aksi cukup besar untuk disentuh (minimal 44px) */
+@media (max-width: 575.98px) {
+    /* Huruf tabel sedikit lebih kecil agar kolom Aksi tabel Produk muat di layar 375px */
+    .table {
+        font-size: .875rem;
+    }
+
+    .cari {
+        max-width: none;
+    }
+
+    .table > :not(caption) > * > * {
+        padding-left: .4rem;
+        padding-right: .4rem;
+    }
+
+    .table td .btn-sm {
+        min-width: 44px;
+        min-height: 44px;
+    }
+}

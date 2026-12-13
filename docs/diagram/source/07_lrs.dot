@@ -1,0 +1,33 @@
+// LRS (Logical Record Structure) SIMASET
+// Render: dot -Tpng 07_lrs.dot -o ../07_lrs.png
+digraph LRS {
+    graph [fontname="DejaVu Sans", rankdir=TB, nodesep=1.0, ranksep=0.4, pad=0.4, dpi=150,
+           label="Logical Record Structure (LRS) SIMASET", labelloc=t, fontsize=18];
+    node  [fontname="DejaVu Sans", fontsize=11, shape=plain];
+
+    pengguna [label=<
+      <table border="1" cellborder="1" cellspacing="0" cellpadding="6" color="#37474f">
+        <tr><td colspan="3" bgcolor="#1565c0"><font color="white"><b>pengguna</b></font></td></tr>
+        <tr><td bgcolor="#e3f2fd"><b>Field</b></td><td bgcolor="#e3f2fd"><b>Tipe</b></td><td bgcolor="#e3f2fd"><b>Ket.</b></td></tr>
+        <tr><td align="left"><u>id_pengguna</u></td><td align="left">INT</td><td>PK, AI</td></tr>
+        <tr><td align="left">nama</td><td align="left">VARCHAR(100)</td><td>NOT NULL</td></tr>
+        <tr><td align="left">email</td><td align="left">VARCHAR(100)</td><td>UNIQUE</td></tr>
+      </table>>];
+
+    produk [label=<
+      <table border="1" cellborder="1" cellspacing="0" cellpadding="6" color="#37474f">
+        <tr><td colspan="3" bgcolor="#2e7d32"><font color="white"><b>produk</b></font></td></tr>
+        <tr><td bgcolor="#e8f5e9"><b>Field</b></td><td bgcolor="#e8f5e9"><b>Tipe</b></td><td bgcolor="#e8f5e9"><b>Ket.</b></td></tr>
+        <tr><td align="left"><u>id_produk</u></td><td align="left">INT</td><td>PK, AI</td></tr>
+        <tr><td align="left">nama_produk</td><td align="left">VARCHAR(100)</td><td>NOT NULL</td></tr>
+        <tr><td align="left">harga</td><td align="left">INT</td><td>&gt;= 0</td></tr>
+        <tr><td align="left">stok</td><td align="left">INT</td><td>&gt;= 0</td></tr>
+      </table>>];
+
+    {rank=same; pengguna; produk;}
+
+    ket [shape=note, fontsize=10, style=filled, fillcolor="#fafafa", color="#9e9e9e",
+         label="PK = Primary Key, AI = Auto Increment.\nTidak ada Foreign Key karena kedua tabel tidak berelasi."];
+    pengguna -> ket [style=invis];
+    produk -> ket [style=invis];
+}

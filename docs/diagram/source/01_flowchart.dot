@@ -1,0 +1,75 @@
+// Flowchart SIMASET - alur CRUD Pengguna & Produk
+// Render: dot -Tpng 01_flowchart.dot -o ../01_flowchart.png
+digraph Flowchart {
+    graph [fontname="DejaVu Sans", rankdir=TB, nodesep=0.45, ranksep=0.42, splines=polyline,
+           label="Flowchart Sistem SIMASET (CRUD Pengguna & Produk)\nKonektor (A) = kembali ke index.php", labelloc=t, fontsize=18, pad=0.3, dpi=150];
+    node  [fontname="DejaVu Sans", fontsize=11, shape=box, style="filled", fillcolor="#e8f1ff", color="#1f4e8c", width=2.2];
+    edge  [fontname="DejaVu Sans", fontsize=10, color="#333333"];
+
+    mulai   [label="Mulai", shape=oval, fillcolor="#c8e6c9", color="#2e7d32"];
+    buka    [label="Buka index.php"];
+    ambil   [label="Ambil data pengguna\n& produk (SELECT)", shape=cylinder, fillcolor="#fff3e0", color="#e65100"];
+    tampil  [label="Tampilkan tabel\nPengguna & Produk", shape=note, fillcolor="#f3e5f5", color="#6a1b9a"];
+    pilih   [label="Pilih aksi?", shape=diamond, fillcolor="#fff9c4", color="#f9a825", width=1.6];
+    selesai [label="Selesai", shape=oval, fillcolor="#ffcdd2", color="#c62828"];
+
+    // ---- Tambah ----
+    inTambah  [label="Input data baru\n(form tambah)", shape=parallelogram, fillcolor="#e0f7fa", color="#00838f"];
+    sanTambah [label="Bersihkan input\n(sanitize)"];
+    valTambah [label="Data valid?", shape=diamond, fillcolor="#fff9c4", color="#f9a825", width=1.6];
+    errTambah [label="Tampilkan pesan error\n(SweetAlert2)", shape=note, fillcolor="#ffebee", color="#c62828"];
+    insert    [label="INSERT data\n(prepared statement)", shape=cylinder, fillcolor="#fff3e0", color="#e65100"];
+
+    // ---- Edit ----
+    cekId     [label="ID ada di\ndatabase?", shape=diamond, fillcolor="#fff9c4", color="#f9a825", width=1.6];
+    errId     [label="Pesan \"Data tidak\nditemukan\"", shape=note, fillcolor="#ffebee", color="#c62828"];
+    inEdit    [label="Ubah data\n(form berisi data lama)", shape=parallelogram, fillcolor="#e0f7fa", color="#00838f"];
+    batal     [label="Klik Batal?", shape=diamond, fillcolor="#fff9c4", color="#f9a825", width=1.6];
+    sanEdit   [label="Bersihkan input\n(sanitize)"];
+    valEdit   [label="Data valid?", shape=diamond, fillcolor="#fff9c4", color="#f9a825", width=1.6];
+    errEdit   [label="Tampilkan pesan error\n(SweetAlert2)", shape=note, fillcolor="#ffebee", color="#c62828"];
+    update    [label="UPDATE data\n(prepared statement)", shape=cylinder, fillcolor="#fff3e0", color="#e65100"];
+
+    // ---- Hapus ----
+    konfirm   [label="Konfirmasi SweetAlert2\n\"Ya, Hapus!\"?", shape=diamond, fillcolor="#fff9c4", color="#f9a825", width=2.0];
+    delete    [label="DELETE data\n(prepared statement)", shape=cylinder, fillcolor="#fff3e0", color="#e65100"];
+
+    sukses    [label="Notifikasi sukses\n(SweetAlert2)", shape=note, fillcolor="#e8f5e9", color="#2e7d32"];
+
+    mulai -> buka -> ambil -> tampil -> pilih;
+    pilih -> selesai   [xlabel=" Keluar "];
+
+    pilih -> inTambah  [label=" Tambah "];
+    inTambah -> sanTambah -> valTambah;
+    valTambah -> errTambah [label=" Tidak "];
+    errTambah -> inTambah;
+    valTambah -> insert    [label=" Ya "];
+    insert -> sukses;
+
+    pilih -> cekId     [label=" Edit "];
+    cekId -> errId     [label=" Tidak "];
+    cekId -> inEdit    [label=" Ya "];
+    inEdit -> batal;
+    batal -> sanEdit   [label=" Tidak "];
+    sanEdit -> valEdit;
+    valEdit -> errEdit [label=" Tidak "];
+    errEdit -> inEdit;
+    valEdit -> update  [label=" Ya "];
+    update -> sukses;
+
+    pilih -> konfirm   [label=" Hapus "];
+    konfirm -> delete  [label=" Ya "];
+    delete -> sukses;
+
+    // Kembali ke halaman utama memakai konektor A (on-page connector)
+    node [shape=circle, width=0.42, fixedsize=true, fillcolor="#ffffff", color="#2e7d32", fontcolor="#2e7d32", style="filled,bold"];
+    aIn [label="A"]; a1 [label="A"]; a2 [label="A"]; a3 [label="A"]; a4 [label="A"];
+    aIn -> ambil [color="#2e7d32"];
+    {rank=same; aIn; ambil;}
+    sukses  -> a1;
+    errId   -> a2;
+    batal   -> a3 [label=" Ya "];
+    konfirm -> a4 [label=" Batal "];
+    {rank=same; inTambah; cekId; konfirm;}
+    {rank=same; insert; update;}
+}

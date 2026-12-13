@@ -1,0 +1,34 @@
+// Use Case Diagram SIMASET (SRS NFR-I.5)
+// Render: dot -Tpng 08_use_case.dot -o ../08_use_case.png   (actor.png harus satu folder)
+digraph UseCase {
+    graph [fontname="DejaVu Sans", rankdir=LR, nodesep=0.28, ranksep=1.2, pad=0.3, dpi=150,
+           label="Use Case Diagram SIMASET", labelloc=t, fontsize=18];
+    node  [fontname="DejaVu Sans", fontsize=11, shape=ellipse, style=filled, fillcolor="#e3f2fd",
+           color="#1565c0", width=2.6];
+    edge  [fontname="DejaVu Sans", fontsize=9.5, arrowhead=none, color="#37474f"];
+
+    admin [shape=none, style="", width=0, label=<<table border="0" cellspacing="2"><tr><td><img src="actor.png"/></td></tr><tr><td><b>Admin</b></td></tr></table>>];
+
+    subgraph cluster_sistem {
+        label="Sistem SIMASET"; fontsize=14; style="rounded"; color="#546e7a"; margin=20;
+
+        uc_lp [label="Melihat daftar pengguna"];
+        uc_tp [label="Menambah pengguna"];
+        uc_up [label="Mengubah pengguna"];
+        uc_hp [label="Menghapus pengguna"];
+
+        uc_lpr [label="Melihat daftar produk", fillcolor="#e8f5e9", color="#2e7d32"];
+        uc_tpr [label="Menambah produk", fillcolor="#e8f5e9", color="#2e7d32"];
+        uc_upr [label="Mengubah produk", fillcolor="#e8f5e9", color="#2e7d32"];
+        uc_hpr [label="Menghapus produk", fillcolor="#e8f5e9", color="#2e7d32"];
+
+        uc_val [label="Validasi input", fillcolor="#fff8e1", color="#ef6c00", width=2.0];
+        uc_kon [label="Konfirmasi hapus\n(SweetAlert2)", fillcolor="#fff8e1", color="#ef6c00", width=2.0];
+    }
+
+    admin -> {uc_lp uc_tp uc_up uc_hp uc_lpr uc_tpr uc_upr uc_hpr};
+
+    edge [style=dashed, arrowhead=vee, label=" «include» "];
+    uc_tp -> uc_val; uc_up -> uc_val; uc_tpr -> uc_val; uc_upr -> uc_val;
+    uc_hp -> uc_kon; uc_hpr -> uc_kon;
+}

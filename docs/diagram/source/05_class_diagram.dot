@@ -1,0 +1,65 @@
+// Class Diagram SIMASET
+// Render: dot -Tpng 05_class_diagram.dot -o ../05_class_diagram.png
+// Visibilitas: + public, - private, # protected. Garis bawah = static. Miring = abstract.
+digraph ClassDiagram {
+    graph [fontname="DejaVu Sans", rankdir=BT, nodesep=0.7, ranksep=0.9, pad=0.3, dpi=150,
+           label="Class Diagram SIMASET", labelloc=t, fontsize=18];
+    node  [fontname="DejaVu Sans", fontsize=10.5, shape=plain];
+    edge  [fontname="DejaVu Sans", fontsize=9.5];
+
+    Database [label=<
+      <table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#fff8e1" color="#37474f">
+        <tr><td bgcolor="#ffe082"><b>Database</b><br/><font point-size="9">&lt;&lt;singleton&gt;&gt;</font></td></tr>
+        <tr><td align="left" border="1" sides="T">- <u>instance : Database</u><br align="left"/>- connection : PDO<br align="left"/></td></tr>
+        <tr><td align="left" border="1" sides="T">- __construct()<br align="left"/>+ <u>getInstance() : Database</u><br align="left"/>+ getConnection() : PDO<br align="left"/></td></tr>
+      </table>>];
+
+    Model [label=<
+      <table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#e3f2fd" color="#37474f">
+        <tr><td bgcolor="#90caf9"><i><b>Model</b></i><br/><font point-size="9">&lt;&lt;abstract&gt;&gt;</font></td></tr>
+        <tr><td align="left" border="1" sides="T"># db : PDO<br align="left"/># table : string<br align="left"/># primaryKey : string<br align="left"/></td></tr>
+        <tr><td align="left" border="1" sides="T">+ __construct()<br align="left"/>+ getAll() : array<br align="left"/>+ getById(id : int) : array|null<br align="left"/>+ delete(id : int) : bool<br align="left"/>+ <i>create(data : array) : bool</i><br align="left"/>+ <i>update(id : int, data : array) : bool</i><br align="left"/>+ <i>validate(data : array, id : int|null) : array</i><br align="left"/></td></tr>
+      </table>>];
+
+    Pengguna [label=<
+      <table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#e8f5e9" color="#37474f">
+        <tr><td bgcolor="#a5d6a7"><b>Pengguna</b></td></tr>
+        <tr><td align="left" border="1" sides="T"># table = "pengguna"<br align="left"/># primaryKey = "id_pengguna"<br align="left"/>+ <u>FIELDS = [nama, email]</u><br align="left"/></td></tr>
+        <tr><td align="left" border="1" sides="T">+ create(data : array) : bool<br align="left"/>+ update(id : int, data : array) : bool<br align="left"/>+ emailExists(email : string, excludeId : int|null) : bool<br align="left"/>+ validate(data : array, id : int|null) : array<br align="left"/></td></tr>
+      </table>>];
+
+    Produk [label=<
+      <table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#e8f5e9" color="#37474f">
+        <tr><td bgcolor="#a5d6a7"><b>Produk</b></td></tr>
+        <tr><td align="left" border="1" sides="T"># table = "produk"<br align="left"/># primaryKey = "id_produk"<br align="left"/>+ <u>FIELDS = [nama_produk, harga, stok]</u><br align="left"/></td></tr>
+        <tr><td align="left" border="1" sides="T">+ create(data : array) : bool<br align="left"/>+ update(id : int, data : array) : bool<br align="left"/>+ validate(data : array, id : int|null) : array<br align="left"/></td></tr>
+      </table>>];
+
+    Validator [label=<
+      <table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#f3e5f5" color="#37474f">
+        <tr><td bgcolor="#ce93d8"><b>Validator</b></td></tr>
+        <tr><td align="left" border="1" sides="T">- data : array<br align="left"/>- errors : array<br align="left"/>- <u>INT_MAX = 2147483647</u><br align="left"/></td></tr>
+        <tr><td align="left" border="1" sides="T">+ __construct(data : array)<br align="left"/>+ <u>sanitize(input : array, fields : array) : array</u><br align="left"/>+ required(field, label) : Validator<br align="left"/>+ maxLength(field, label, max : int) : Validator<br align="left"/>+ email(field, label) : Validator<br align="left"/>+ integer(field, label, min : int) : Validator<br align="left"/>+ addError(field, message) : void<br align="left"/>+ hasError(field) : bool<br align="left"/>+ getErrors() : array<br align="left"/></td></tr>
+      </table>>];
+
+    Flash [label=<
+      <table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#fce4ec" color="#37474f">
+        <tr><td bgcolor="#f48fb1"><b>Flash</b></td></tr>
+        <tr><td align="left" border="1" sides="T">- <u>KEY = "flash"</u><br align="left"/></td></tr>
+        <tr><td align="left" border="1" sides="T">+ <u>set(icon, title, messages) : void</u><br align="left"/>+ <u>get() : array|null</u><br align="left"/></td></tr>
+      </table>>];
+
+    // Pewarisan (generalization): Pengguna & Produk turunan Model
+    Pengguna -> Model [arrowhead=empty, arrowsize=1.4, label=" extends "];
+    Produk   -> Model [arrowhead=empty, arrowsize=1.4, label=" extends "];
+
+    // Model memakai koneksi dari Database
+    Model -> Database [arrowhead=vee, style=dashed, label=" «use»\n getConnection() "];
+
+    // Pengguna & Produk memakai Validator saat validate()
+    Pengguna -> Validator [arrowhead=vee, style=dashed, label=" «use» "];
+    Produk   -> Validator [arrowhead=vee, style=dashed, label=" «use» "];
+
+    {rank=same; Pengguna; Produk; Flash;}
+    {rank=same; Model; Validator;}
+}
